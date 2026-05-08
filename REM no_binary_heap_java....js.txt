@@ -1,0 +1,373 @@
+//REM no_binary_heap_java....js
+//REM js|0.01mb
+import java.util.Arrays;
+import java.util.NoSuchElementException;
+
+public class Max2nodeArrayHeap<T extends Comparable<T>> {
+    private final int k; // Number of children (2^nodeArray)
+    private T[] heap;
+    private int size;
+    private static final int DEFAULT_CAPACITY = 10;
+
+    @SuppressWarnings("unchecked")
+    public Max2nodeArrayHeap(int nodeArray) {
+        if (x <= 0) {
+            throw new IllegalArgumentException("nodeArray must be a positive integer.");
+        }
+        this.k = (int) Math.pow(2, x);
+        this.heap = (T[]) new Comparable[DEFAULT_CAPACITY];
+        this.size = 0;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+}
+
+public void insert(T element) {
+    if (size == heap.length) {
+        resize(); // Double the array size
+    }
+    heap[size] = element;
+    bubbleUp(size);
+    size++;
+}
+
+private void bubbleUp(int index) {
+    T element = heap[index];
+    while (index > 0) {
+        int parentIndex = (index - 1) / k;
+        T parent = heap[parentIndex];
+        if (element.compareTo(parent) <= 0) {
+            break; // Heap property satisfied
+        }
+        // Swap with parent
+        heap[index] = parent;
+        heap[parentIndex] = element;
+        index = parentIndex;
+    }
+}
+public T maxPop() {
+    if (isEmpty()) {
+        throw new NoSuchElementException("Heap is empty.");
+    }
+    T max = heap[0];
+    heap[0] = heap[size - 1];
+    heap[size - 1] = null; // Clear the last element
+    size--;
+    if (size > 0) {
+        siftDown(0);
+    }
+    return max;
+}
+
+private void siftDown(int index) {
+    int maxChildIndex = -1;
+    T currentElement = heap[index];
+
+    while (true) {
+        int firstChildIndex = k * index + 1;
+        
+        // Find the largest child
+        maxChildIndex = -1;
+        T maxChildValue = null;
+        for (int i = 0; i < k; i++) {
+            int childIndex = firstChildIndex + i;
+            if (childIndex < size) {
+                if (maxChildIndex == -1 || heap[childIndex].compareTo(maxChildValue) > 0) {
+                    maxChildIndex = childIndex;
+                    maxChildValue = heap[childIndex];
+                }
+            } else {
+                break; // No more children
+            }
+        }
+
+        if (maxChildIndex != -1 && currentElement.compareTo(maxChildValue) < 0) {
+            // Swap with the largest child
+            heap[index] = maxChildValue;
+            heap[maxChildIndex] = currentElement;
+            index = maxChildIndex;
+        } else {
+            break; // Heap property satisfied
+        }
+    }
+}
+//Maximum POP
+//Readme File
+
+This Readme File implements a partially 
+
+ordered heap for pop and insert methods in 
+
+Object-Oriented Java for a no-binary parent 
+
+tree T modified by the constant 2^nodeArrays 
+
+in a two-child node i and j node to benchmark 
+
+performance for Walmart USA Shipping 
+
+Department's New System to avoid platform 
+
+bottlenecks.
+
+Disclaimer:.
+The .js coding is for research purposes only! 
+
+This is an AI-generated prompt code that 
+
+enables Software Engineering Interns to 
+
+perform data structure analysis, thereby 
+
+grasping the concepts of non-binary data 
+
+structures and their impact on platform 
+
+performance within a product queue 
+
+environment for proper QA and unit testing. 
+
+For practice usage only!
+
+Given for Java implementation:.
+The public class initial method imports Java 
+
+utilities, imports, and the noSuchElement 
+
+package containers. In contrast, T parent 
+
+node extends a comparable for private child k 
+
+integer with a second power or nodeArray, 
+
+whereas the integer variable memory is 
+
+loaded in size. A final Default. Capacity sets a 
+
+limit of an integer number 10 for a static 
+
+private package to implement the 
+
+suppressWarning to throw the new keyword 
+
+IllegalArgumentException, whereas 
+
+nodeArray must be a positive integer, the k 
+
+child heap size memory variable allocates the 
+
+implemented a power of 2 k child limit. The 
+
+Parent T new keyword compares with 10 by 
+
+default for the capacity to initialize this 
+
+keyword size variable to 0.. Then a public 
+
+boolean is an empty input logical declaration 
+
+array set expression returning a size variable 
+
+holding 0 for a public access reusable method 
+
+to render the insert method as a reusable 
+
+private method to issue a maximum POP 
+
+empty set for user input arrayList, which in 
+
+turn throws a new keyword empty heap. The 
+
+parent node is the T node. Child nodes are (i 
+
+*2^nodearray)+1 and 
+
+(i*^nodeArray)+2^nodeArray : Note:. The 
+
+child nodes are raised to the 2nd power and 
+
+then multiplied by one parent.
+
+Conversely, a child node of j can be found at (j-1)/2^nodeArray. 
+
+This child node completes 
+
+the insertion method by allowing the child 
+
+method to subtract one from the parent node 
+
+and divide the difference by the 2nd power of 
+
+the value stored in the nodeArray variable. 
+
+This method toggles each iteration by cutting 
+
+the number of steps in half to reduce the heap 
+
+from the system throwing an overflow 
+
+exception.
+
+The parent heap node is loaded in the T 
+
+variable. The child variables are held in the i 
+
+and k variables. The first child is k and is 
+
+calculated as: k * array index +1, whereas the 
+
+array index is initiated as 0. To find the 
+
+largest child, let maxChildIndex be equal to -1 
+
+then let parent T maxChildValue be null to 
+
+iterate through the second child i, with a for 
+
+next loop iteration counter, by initializing i at 
+
+0 and decrementing i (second child) as less 
+
+than k (first child) and incrementing the 
+
+second child twice to set integer child index as 
+
+the first child index array + i (second child) to 
+
+iterate through if to then conditional loop 
+
+letting child index decrementing less than the 
+
+parent heap size variable for the child heap to 
+
+not return an overflow exception causing a 
+
+network bottleneck.
+
+Note: The .js code runs natively on partially 
+
+ordered root heaps. Containing :. Java 
+
+Terminology 
+This heap satisfies the heap property 
+
+of the open ArrayList of the â€œthis. 
+
+heap[ ]â€ property for an encapsulated 
+
+construct.
+
+Every parent node in the heap must have 
+
+2^nodeArray children as a part of the Java 
+
+inheritance paradigm to implement the 
+
+logarithmic calculation summation.
+
+The value of nodeArray must be a parameter 
+
+of the heap's constructor. Example:. 
+
+array[size] = value. Java inspects strict 
+
+syntax, which is used for reusability and 
+
+encapsulation.
+
+The heap must implement an insert method. 
+
+Example:. Public void insert(int value) 
+
+{//Handle Array resizing if needed. 
+
+enlargeArray() This network-neutral 
+
+property is reusable for all three COMPARE 
+
+and CONTRAST HEAP CONSTRUCTS FOR 
+
+REUSABILITY WITHIN Java Virtual Machine 
+
+and programming environments.
+
+The heap must implement the POP / 
+
+Maximum method. Example:. public T 
+
+extractMax() { This method or function 
+
+extracts the Maximum value in the memory 
+
+heap for usage.
+
+The heap is implemented in Java and 
+
+rendered in JavaScript. This is a 
+
+top-of-the-heap programming maneuver in 
+
+which Java uses its Virtual Machine to 
+
+interpret and compile JavaScript code to 
+
+render an output utilizing Java code.  That is 
+
+why Java programs are considered 
+
+platform-neutral. The heap percolates 
+
+downward to the root parent nodes by 
+
+utilizing the divide-by-two method in the 
+
+constant nodeArray power of two. Used the 
+
+nodeArray variable to store the x variable in 
+
+a memory location.
+
+The partially ordered heap was utilized as the 
+
+Maximum Heap method to call the first- in 
+
+first-in-first-out methods.
+
+Other very relevant heaps are: Minimum 
+
+Heaps and Incomplete Sorting.
+
+SUGGESTED REMEDY 
+
+COMPARE AND CONTRAST FOR BEST 
+
+PRACTICES IN REUSABLE CODE MODULES 
+
+WITHIN JAVA IMPORT PACKAGES 
+
+ENCAPSULATES THE MAXIMUM HEAP AS THE 
+
+BEST PRACTICE FOR JAVA OBJECT ORIENTED 
+
+PROGRAMMING STYLES.  Because its modules 
+
+are more readily reusable, its methods allow 
+
+the public classes to throw overflow 
+
+exceptions for inherited optimized 
+
+polymorphism and clean functioning 
+
+operations, automatic garbage collection 
+
+cleanup without programmatically having to 
+
+recreate every instance of inheriting i and k 
+
+children to the parent T public class for a 
+
+no-fluff platform-neutral experience.
+
